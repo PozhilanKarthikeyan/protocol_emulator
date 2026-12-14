@@ -9,11 +9,11 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
+Initial SystemVerilog setup for the Protocol Emulator ASIC (Jane Street ASIC Challenge). Currently implements the baseline Tiny Tapeout template (`uo_out = ui_in + uio_in`) prior to protocol emulator RTL integration.
 
 ## How to test
 
-Explain how to use your project
+Run the cocotb testbench in `test/` using `make` (`iverilog -g2012` + `cocotb`).
 
 ## External hardware
 
