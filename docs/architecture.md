@@ -50,7 +50,7 @@ Each core uses two kinds of storage matched to how it is accessed:
 * **Instruction memory (4× `RM_IHPSG13_1P_256x16_c2_bm_bist`):**
   One 256 × 16-bit single-port SRAM macro per core (**1,024 instructions / 2 KB total**). Giving each core its own macro avoids single-port contention so all four cores can fetch every cycle.
   * Raw macro size is `236.8 × 118.78 µm` (`112,508 µm²` total for four macros); full chip utilization will be reported after synthesis and place-and-route.
-  * Keep macros unrotated (`N`/`FN`/`FS`/`S`) so their vertical Metal4 power columns align with the CMOS5L PDN grid (`ttihp-cmos5l-sram-example` pattern), placed two on the left edge and two on the right.
+  * Keep macros unrotated (`N`/`FS`) so their vertical Metal4 power columns align with the CMOS5L PDN grid (`ttihp-cmos5l-sram-example` pattern), placed two on the left edge and two on the right.
 * **TX / RX FIFOs (flip-flops, `FIFO_DEPTH = 16`):**
   16-byte TX and 16-byte RX queues per core (128 bytes total). Flip-flops allow simultaneous host and core access, hold a full $\text{I}^2\text{C}$ transfer or Low-Speed USB packet (11–12 bytes), and absorb over 10 µs of host latency at 10BASE-T or 12.5 MHz SPI rates.
 * **Core working state (flip-flops):** `PC`, `OSR`, `ISR`, `X`, `Y`, timers, and CRC registers.
